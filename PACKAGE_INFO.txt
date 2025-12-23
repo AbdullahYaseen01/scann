@@ -1,0 +1,67 @@
+PACKAGE CONTENTS - SMART CHECKOUT SYSTEM
+========================================
+
+FILES:
+------
+✓ START.bat                    - Main launcher (client double-clicks this)
+✓ scan_and_detect_yolo.py      - Core scanning engine with YOLOv8 AI
+✓ best_product_model.pt        - Trained AI model (5.94 MB)
+✓ products.csv                 - Product database with prices
+✓ requirements.txt             - Python dependencies
+✓ README.txt                   - User instructions
+
+FOLDERS:
+--------
+✓ products/                    - Product reference images & data
+✓ receipt/                     - Generated receipts saved here
+
+TOTAL SIZE: ~6 MB (very portable)
+
+HOW IT WORKS FOR CLIENT:
+========================
+
+1. CLIENT SETUP:
+   - Must have Python 3.8+ installed (can download from python.org)
+   - Must add Python to PATH during installation
+   - That's it! No other manual setup needed.
+
+2. USING THE SYSTEM:
+   - Double-click START.bat
+   - First time: Automatically installs dependencies (2-5 minutes)
+   - Subsequent times: Opens camera instantly
+   
+3. OPERATIONS:
+   - SPACE : Scan current frame, detect products, add to cart
+   - q     : Generate receipt, print it, exit
+   - ESC   : Close camera without checkout
+
+4. FEATURES:
+   - Real-time AI product detection
+   - Automatic duplicate detection (ignores same product in overlapping areas)
+   - Cart updates after each scan
+   - Receipt generation with itemized list & totals
+   - All data saved locally
+
+KEY IMPROVEMENTS MADE:
+======================
+✓ Removed all debug/test files
+✓ Removed unnecessary training scripts
+✓ Removed unneeded GUI wrapper
+✓ Direct launch to scanning
+✓ Updated controls: SPACE (not ENTER) for scanning
+✓ Improved spatial clustering: removes false positives from overlapping detections
+✓ Confidence threshold optimized: 0.12 (filters noise while keeping real products)
+✓ Created requirements.txt for easy dependency installation
+✓ Simplified START.bat: automatic dependency installation
+✓ Updated instructions in START.bat with correct controls
+
+TECHNICAL NOTES:
+================
+- Detection confidence: 12% threshold (tuned for this model)
+- Spatial clustering: Merges duplicates (50%+ IoU) & removes conflicts (30%+ IoU)
+- Webcam: Uses default camera (cv2 index 0)
+- Receipt format: HTML (opens in default browser for printing)
+
+========================================
+Ready for Client Delivery!
+========================================
